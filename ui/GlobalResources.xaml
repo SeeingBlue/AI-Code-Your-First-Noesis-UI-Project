@@ -1,0 +1,419 @@
+<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d">
+  <ControlTemplate x:Key="Background_Content" TargetType="ScrollViewer">
+    <Border BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="20,20,20,20">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+          <GradientStop Color="#19485C" Offset="0"/>
+          <GradientStop Color="#2781A8" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="1*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <ScrollContentPresenter ScrollViewer.CanContentScroll="{TemplateBinding CanContentScroll}" Margin="{TemplateBinding Padding}" CanHorizontallyScroll="False" CanVerticallyScroll="False" Width="630"/>
+        <ScrollBar x:Name="PART_HorizontalScrollBar" Orientation="Horizontal" ViewportSize="{TemplateBinding ViewportWidth}" Value="{Binding Path=HorizontalOffset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Maximum="{TemplateBinding ScrollableWidth}" Margin="2" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" Grid.Row="1" Grid.Column="0"/>
+        <Border BorderThickness="1" Grid.Column="1" Margin="20,15" CornerRadius="9,9,9,9" Width="22">
+          <Border.Background>
+            <SolidColorBrush Color="#FF000000" Opacity="0.15"/>
+          </Border.Background>
+        </Border>
+        <ScrollBar x:Name="PART_VerticalScrollBar" Orientation="Vertical" ViewportSize="{TemplateBinding ViewportHeight}" Value="{Binding Path=VerticalOffset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" Maximum="{TemplateBinding ScrollableHeight}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Template="{DynamicResource VerticalScrollBar}" Grid.Column="1" Margin="16,16,16,16" Width="29"/>
+      </Grid>
+    </Border>
+  </ControlTemplate>
+  <ControlTemplate x:Key="VerticalScrollBar" TargetType="ScrollBar">
+    <Track x:Name="PART_Track">
+      <Track.Thumb>
+        <Thumb x:Name="Thumb" Height="10" Width="18" Template="{DynamicResource Thumb Template}">
+          <Thumb.Style>
+            <Style TargetType="Thumb">
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="Thumb">
+                    <Border x:Name="Thumb" Background="#FF2F3F4F" CornerRadius="5,5,5,5"/>
+
+                    <ControlTemplate.Triggers>
+                      <Trigger Value="True" Property="IsMouseOver">
+                        <Setter TargetName="Thumb" Property="Background" Value="#FF778899"/>
+                      </Trigger>
+                      <Trigger Value="True" Property="IsDragging">
+                        <Setter TargetName="Thumb" Property="Background" Value="#FF708090"/>
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </Thumb.Style>
+        </Thumb>
+      </Track.Thumb>
+    </Track>
+
+    <ControlTemplate.Triggers>
+      <Trigger Value="Vertical" Property="Orientation">
+        <Setter TargetName="PART_Track" Value="True" Property="IsDirectionReversed"/>
+        <Setter TargetName="Thumb" Value="10" Property="Width"/>
+        <Setter TargetName="Thumb" Value="NaN" Property="Height"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Thumb Template" TargetType="Thumb">
+    <Border x:Name="Thumb" Margin="-5,-5,-5,-5" Background="#FFFFFFFF" BorderBrush="#FF000000" CornerRadius="8,8,8,8" BorderThickness="2,2,2,2" Height="285"/>
+
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="Thumb" Property="Background" Value="#FF778899"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsDragging">
+        <Setter TargetName="Thumb" Property="Background" Value="#FF708090"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <!-- Dynamic Button Style - Uses Tag for color scheme: "Blue", "Red", or "Disabled" -->
+  <!-- Usage: <Button Content="MY TEXT" Tag="Blue" Style="{StaticResource Dynamic_btn}"/> -->
+
+  <!-- Color scheme brushes -->
+  <SolidColorBrush x:Key="BlueStroke_Default" Color="#FF004999"/>
+  <SolidColorBrush x:Key="BlueStroke_Hover" Color="#FF4386DD"/>
+  <SolidColorBrush x:Key="BlueStroke_Pressed" Color="#FF012955"/>
+
+  <SolidColorBrush x:Key="RedStroke_Default" Color="#FF621A14"/>
+  <SolidColorBrush x:Key="RedStroke_Hover" Color="#FFC04237"/>
+  <SolidColorBrush x:Key="RedStroke_Pressed" Color="#FF330C09"/>
+
+  <SolidColorBrush x:Key="DisabledStroke_Default" Color="#FF4B4B4B"/>
+  <SolidColorBrush x:Key="DisabledStroke_Hover" Color="#FF888888"/>
+  <SolidColorBrush x:Key="DisabledStroke_Pressed" Color="#FF202020"/>
+
+  <Style x:Key="Dynamic_btn" TargetType="Button">
+    <Setter Property="FontFamily" Value="Fonts/#Anton"/>
+    <Setter Property="FontSize" Value="26"/>
+    <Setter Property="Foreground" Value="#FFFFFFFF"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+            <Grid x:Name="Button_Content">
+              <Grid x:Name="Default">
+                <Image x:Name="img_Button" Source="CustomUI/TutorialResources/button_accept.png" Margin="-16,-16,-16,-16"/>
+                <TextBlock x:Name="txt_Default" Text="{TemplateBinding Content}" TextWrapping="Wrap" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{StaticResource BlueStroke_Default}" StrokeThickness="10" Foreground="{TemplateBinding Foreground}"/>
+              </Grid>
+              <Grid x:Name="Hover" Opacity="0">
+                <Image x:Name="img_Hover" Source="CustomUI/TutorialResources/button_accept.png" Margin="-16,-16,-16,-16" BlendingMode="Screen"/>
+                <TextBlock x:Name="txt_Hover" Text="{TemplateBinding Content}" TextWrapping="Wrap" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" HorizontalAlignment="Center" VerticalAlignment="Center" StrokeThickness="10" Foreground="{TemplateBinding Foreground}" Stroke="{StaticResource BlueStroke_Hover}"/>
+              </Grid>
+              <Grid x:Name="Pressed" Opacity="0">
+                <Image x:Name="img_Pressed" Source="CustomUI/TutorialResources/button_accept.png" Margin="-16,-16,-16,-16" BlendingMode="Multiply"/>
+                <TextBlock x:Name="txt_Pressed" Text="{TemplateBinding Content}" TextWrapping="Wrap" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" HorizontalAlignment="Center" VerticalAlignment="Center" StrokeThickness="10" Foreground="{TemplateBinding Foreground}" Stroke="{StaticResource BlueStroke_Pressed}"/>
+              </Grid>
+            </Grid>
+          </Border>
+
+          <ControlTemplate.Triggers>
+            <Trigger Value="True" Property="IsMouseOver">
+              <Setter TargetName="Hover" Property="Opacity" Value="1"/>
+            </Trigger>
+            <Trigger Value="True" Property="IsPressed">
+              <Setter TargetName="Pressed" Property="Opacity" Value="1"/>
+            </Trigger>
+
+            <!-- Red color scheme (Tag="Red") -->
+            <Trigger Property="Tag" Value="Red">
+              <Setter TargetName="img_Button" Property="Source" Value="CustomUI/TutorialResources/button_cancel.png"/>
+              <Setter TargetName="img_Hover" Property="Source" Value="CustomUI/TutorialResources/button_cancel.png"/>
+              <Setter TargetName="img_Pressed" Property="Source" Value="CustomUI/TutorialResources/button_cancel.png"/>
+              <Setter TargetName="txt_Default" Property="Stroke" Value="{StaticResource RedStroke_Default}"/>
+              <Setter TargetName="txt_Hover" Property="Stroke" Value="{StaticResource RedStroke_Hover}"/>
+              <Setter TargetName="txt_Pressed" Property="Stroke" Value="{StaticResource RedStroke_Pressed}"/>
+            </Trigger>
+
+            <!-- Disabled color scheme (Tag="Disabled") -->
+            <Trigger Property="Tag" Value="Disabled">
+              <Setter TargetName="img_Button" Property="Source" Value="CustomUI/TutorialResources/button_disabled.png"/>
+              <Setter TargetName="img_Hover" Property="Source" Value="CustomUI/TutorialResources/button_disabled.png"/>
+              <Setter TargetName="img_Pressed" Property="Source" Value="CustomUI/TutorialResources/button_disabled.png"/>
+              <Setter TargetName="txt_Default" Property="Stroke" Value="{StaticResource DisabledStroke_Default}"/>
+              <Setter TargetName="txt_Hover" Property="Stroke" Value="{StaticResource DisabledStroke_Hover}"/>
+              <Setter TargetName="txt_Pressed" Property="Stroke" Value="{StaticResource DisabledStroke_Pressed}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <ControlTemplate x:Key="test_togglebutton" TargetType="ToggleButton">
+    <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+      <Grid>
+        <Grid x:Name="Default">
+          <Rectangle Fill="#FF87AF51" RadiusX="20" RadiusY="20"/>
+          <Ellipse Stroke="#FF000000" Fill="#FFF4F4F5" Width="40" Height="40" Margin="0,-2,44,-2"/>
+        </Grid>
+        <Grid x:Name="Checked" Opacity="0">
+          <Rectangle RadiusX="20" RadiusY="20" Fill="#FFD67D18"/>
+          <Ellipse Stroke="#FF000000" Width="40" Height="40" Margin="44,-2,0,-2" Fill="#FFD6E762"/>
+        </Grid>
+        <Grid x:Name="Hover" Opacity="0">
+          <Rectangle Fill="#FF87AF51" RadiusX="20" RadiusY="20"/>
+          <Ellipse Stroke="#FF000000" Fill="#FFF4F4F5" Width="40" Height="40" Margin="0,-2,44,-2"/>
+        </Grid>
+        <Grid x:Name="Pressed" Opacity="0">
+          <Rectangle Fill="#FF87AF51" RadiusX="20" RadiusY="20"/>
+          <Ellipse x:Name="Ellipse0" Stroke="#FF000000" Width="40" Height="40" Margin="0,-2,44,-2" Fill="#FFBDBDBD"/>
+        </Grid>
+        <Grid x:Name="Pressed001" Opacity="0">
+          <Rectangle RadiusX="20" RadiusY="20" Fill="#FFD67D18"/>
+          <Ellipse x:Name="Ellipse1" Stroke="#FF000000" Width="40" Height="40" Margin="44,-2,0,-2" Fill="#FF928D30"/>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsChecked">
+        <Setter TargetName="Default" Property="Opacity" Value="0"/>
+        <Setter TargetName="Checked" Property="Opacity" Value="1"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsMouseOver"/>
+      <Trigger Value="True" Property="IsPressed">
+        <Setter TargetName="Pressed" Property="Opacity" Value="1"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Test_RadioButton" TargetType="RadioButton">
+    <DockPanel Background="#00FFFFFF">
+      <Grid Height="20" UseLayoutRounding="False" Width="20" DockPanel.Dock="Left">
+        <Ellipse x:Name="OptionBorder" Stroke="#FF2F3F4F" StrokeThickness="2"/>
+        <Ellipse x:Name="OptionMark" Fill="#FF4682B4" Margin="4" Visibility="Collapsed"/>
+      </Grid>
+      <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+    </DockPanel>
+
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsChecked">
+        <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsPressed">
+        <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="test111" TargetType="RadioButton">
+    <DockPanel Background="#00FFFFFF">
+      <Grid Height="20" UseLayoutRounding="False" Width="20" DockPanel.Dock="Left">
+        <Ellipse x:Name="OptionBorder" Stroke="#FF2F3F4F" StrokeThickness="2"/>
+        <Ellipse x:Name="OptionMark" Margin="4" Visibility="Collapsed" Fill="#FFD81515"/>
+      </Grid>
+      <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+    </DockPanel>
+
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsChecked">
+        <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsPressed">
+        <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style x:Key="tes" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}"/>
+  <ControlTemplate x:Key="tess" TargetType="CheckBox">
+    <DockPanel Background="#00FFFFFF">
+      <Grid Height="20" UseLayoutRounding="False" Width="20" DockPanel.Dock="Left">
+        <Rectangle x:Name="CheckBorder" Stroke="#FF2F3F4F" StrokeThickness="2"/>
+        <Path x:Name="CheckMark" Data="M0,1 1,2 3,0" Stroke="#FF4682B4" Stretch="Uniform" StrokeEndLineCap="Round" StrokeThickness="3" StrokeStartLineCap="Round" Width="12" VerticalAlignment="Center" Visibility="Collapsed"/>
+      </Grid>
+    </DockPanel>
+
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsChecked">
+        <Setter TargetName="CheckMark" Value="Visible" Property="Visibility"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF778899"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsPressed">
+        <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF708090"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="ControlTemplate.001" TargetType="CheckBox">
+    <DockPanel Background="#00FFFFFF">
+      <Grid Height="20" UseLayoutRounding="False" Width="20" DockPanel.Dock="Left">
+        <Rectangle x:Name="CheckBorder" Stroke="#FF2F3F4F" StrokeThickness="2"/>
+        <Path x:Name="CheckMark" Data="M0,1 1,2 3,0" Stroke="#FF4682B4" Stretch="Uniform" StrokeEndLineCap="Round" StrokeThickness="3" StrokeStartLineCap="Round" Width="12" VerticalAlignment="Center" Visibility="Collapsed"/>
+      </Grid>
+      <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+    </DockPanel>
+
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsChecked">
+        <Setter TargetName="CheckMark" Value="Visible" Property="Visibility"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF778899"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsPressed">
+        <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF708090"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="test" TargetType="Button">
+    <Border x:Name="BackgroundBorder" Background="#FF2F3F4F" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+      <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+    </Border>
+
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="BackgroundBorder" Property="Background" Value="#FF778899"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsPressed">
+        <Setter TargetName="BackgroundBorder" Property="Background" Value="#FF708090"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- Left Navigation Button Template -->
+  <ControlTemplate x:Key="LeftButton_Template" TargetType="Button">
+    <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+      <Grid>
+        <Grid x:Name="Default" Width="60" Height="60">
+          <Image Source="CustomUI/TutorialResources/LeftButton.png"/>
+        </Grid>
+        <Grid x:Name="Hover" Width="60" Height="60" BlendingMode="Screen" Opacity="0">
+          <Image Source="CustomUI/TutorialResources/LeftButton.png"/>
+        </Grid>
+        <Grid x:Name="Pressed" Width="60" Height="60" BlendingMode="Multiply" Opacity="0">
+          <Image Source="CustomUI/TutorialResources/LeftButton.png"/>
+        </Grid>
+      </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="Hover" Property="Opacity" Value="1"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsPressed">
+        <Setter TargetName="Pressed" Property="Opacity" Value="1"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- Right Navigation Button Template -->
+  <ControlTemplate x:Key="RightButton_Template" TargetType="Button">
+    <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+      <Grid>
+        <Grid x:Name="Default" Height="60" Width="60">
+          <Image Source="CustomUI/TutorialResources/RightButton.png"/>
+        </Grid>
+        <Grid x:Name="Hover" Height="60" BlendingMode="Screen" Width="60" Opacity="0">
+          <Image Source="CustomUI/TutorialResources/RightButton.png"/>
+        </Grid>
+        <Grid x:Name="Pressed" Height="60" BlendingMode="Multiply" Width="60" Opacity="0">
+          <Image Source="CustomUI/TutorialResources/RightButton.png"/>
+        </Grid>
+      </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="Hover" Value="1" Property="Opacity"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsPressed">
+        <Setter TargetName="Pressed" Value="1" Property="Opacity"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- Star Image Template for ratings -->
+  <DataTemplate x:Key="StarImageTemplate">
+    <Grid>
+      <Image Source="CustomUI/TutorialResources/star.png" Width="25" Height="25"/>
+    </Grid>
+  </DataTemplate>
+
+  <!-- Horizontal Stack Panel for star ratings -->
+  <ItemsPanelTemplate x:Key="HorizontalStackPanel">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+  </ItemsPanelTemplate>
+
+  <!-- Custom Scrollbar Thumb Template -->
+  <ControlTemplate x:Key="ScrollbarThumb_Template" TargetType="Thumb">
+    <Border x:Name="Thumb" Background="#FF2F3F4F" CornerRadius="5,5,5,5"/>
+    <ControlTemplate.Triggers>
+      <Trigger Value="True" Property="IsMouseOver">
+        <Setter TargetName="Thumb" Property="Background" Value="#FF778899"/>
+      </Trigger>
+      <Trigger Value="True" Property="IsDragging">
+        <Setter TargetName="Thumb" Property="Background" Value="#FF708090"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- Custom Vertical ScrollBar Template -->
+  <ControlTemplate x:Key="CustomVerticalScrollBar_Template" TargetType="ScrollBar">
+    <Track x:Name="PART_Track">
+      <Track.IncreaseRepeatButton>
+        <RepeatButton Command="ScrollBar.PageRightCommand">
+          <RepeatButton.Style>
+            <Style TargetType="RepeatButton">
+              <Setter Value="False" Property="IsTabStop"/>
+              <Setter Value="False" Property="Focusable"/>
+              <Setter Value="Press" Property="ClickMode"/>
+              <Setter Value="250" Property="Delay"/>
+              <Setter Value="100" Property="Interval"/>
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="#00FFFFFF"/>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </RepeatButton.Style>
+        </RepeatButton>
+      </Track.IncreaseRepeatButton>
+      <Track.DecreaseRepeatButton>
+        <RepeatButton Command="ScrollBar.PageLeftCommand">
+          <RepeatButton.Style>
+            <Style TargetType="RepeatButton">
+              <Setter Value="False" Property="IsTabStop"/>
+              <Setter Value="False" Property="Focusable"/>
+              <Setter Value="Press" Property="ClickMode"/>
+              <Setter Value="250" Property="Delay"/>
+              <Setter Value="100" Property="Interval"/>
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="#00FFFFFF"/>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </RepeatButton.Style>
+        </RepeatButton>
+      </Track.DecreaseRepeatButton>
+      <Track.Thumb>
+        <Thumb x:Name="Thumb" Height="10" Width="NaN" Template="{DynamicResource ScrollbarThumb_Template}"/>
+      </Track.Thumb>
+    </Track>
+    <ControlTemplate.Triggers>
+      <Trigger Value="Vertical" Property="Orientation">
+        <Setter TargetName="PART_Track" Value="True" Property="IsDirectionReversed"/>
+        <Setter TargetName="Thumb" Value="10" Property="Width"/>
+        <Setter TargetName="Thumb" Value="NaN" Property="Height"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+</ResourceDictionary>

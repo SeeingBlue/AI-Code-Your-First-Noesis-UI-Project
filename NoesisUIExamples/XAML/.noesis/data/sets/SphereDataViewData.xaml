@@ -1,0 +1,15 @@
+<vdctx:SphereDataView xmlns:vdctx="clr-namespace:NoesisStudioInternals" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <vdctx:SphereDataView.events>
+    <vdctx:SphereDataViewEvents>
+      <vdctx:SphereDataViewEvents.displayThree>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:SphereDataViewEvents.displayThree>
+      <vdctx:SphereDataViewEvents.displayTwo>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:SphereDataViewEvents.displayTwo>
+      <vdctx:SphereDataViewEvents.displayOne>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:SphereDataViewEvents.displayOne>
+    </vdctx:SphereDataViewEvents>
+  </vdctx:SphereDataView.events>
+</vdctx:SphereDataView>

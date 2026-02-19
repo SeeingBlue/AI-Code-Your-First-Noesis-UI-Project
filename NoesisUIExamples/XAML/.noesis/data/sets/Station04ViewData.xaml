@@ -1,0 +1,12 @@
+<vdctx:Station04View xmlns:vdctx="clr-namespace:NoesisStudioInternals" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <vdctx:Station04View.events>
+    <vdctx:Station04ViewEvents>
+      <vdctx:Station04ViewEvents.cancelEvent>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:Station04ViewEvents.cancelEvent>
+      <vdctx:Station04ViewEvents.acceptEvent>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:Station04ViewEvents.acceptEvent>
+    </vdctx:Station04ViewEvents>
+  </vdctx:Station04View.events>
+</vdctx:Station04View>

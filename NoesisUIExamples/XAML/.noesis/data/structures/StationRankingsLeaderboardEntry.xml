@@ -1,0 +1,5 @@
+<Class Name="StationRankingsLeaderboardEntry">
+  <Property Name="position" Type="Number" NumberMinValue="0" NumberMaxValue="100" NumberDecimalCount="0"/>
+  <Property Name="name" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="score" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+</Class>

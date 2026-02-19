@@ -1,0 +1,5 @@
+<Class Name="StationRankingsRootViewModel">
+  <Property Name="leaderboard" Type="Collection" SubType="NoesisStudioInternals.StationRankingsLeaderboardEntry" CollectionMinItemCount="0" CollectionMaxItemCount="10"/>
+  <Property Name="reward" Type="Object" SubType="NoesisStudioInternals.StationRankingsItemData"/>
+  <Property Name="remaining" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+</Class>

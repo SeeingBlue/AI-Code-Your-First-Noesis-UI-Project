@@ -1,0 +1,21 @@
+<vdctx:Station06View xmlns:vdctx="clr-namespace:NoesisStudioInternals" toggleRotateCube="False" checkboxColorCube="True" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <vdctx:Station06View.events>
+    <vdctx:Station06ViewEvents>
+      <vdctx:Station06ViewEvents.largeRadioChecked>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:Station06ViewEvents.largeRadioChecked>
+      <vdctx:Station06ViewEvents.mediumRadioChecked>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:Station06ViewEvents.mediumRadioChecked>
+      <vdctx:Station06ViewEvents.smallRadioChecked>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:Station06ViewEvents.smallRadioChecked>
+      <vdctx:Station06ViewEvents.colorCheckboxChecked>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:Station06ViewEvents.colorCheckboxChecked>
+      <vdctx:Station06ViewEvents.rotateToggleChecked>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:Station06ViewEvents.rotateToggleChecked>
+    </vdctx:Station06ViewEvents>
+  </vdctx:Station06View.events>
+</vdctx:Station06View>

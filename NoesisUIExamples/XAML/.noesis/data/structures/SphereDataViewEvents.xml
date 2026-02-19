@@ -1,0 +1,5 @@
+<Class Name="SphereDataViewEvents">
+  <Property Name="displayOne" Type="Command"/>
+  <Property Name="displayTwo" Type="Command"/>
+  <Property Name="displayThree" Type="Command"/>
+</Class>

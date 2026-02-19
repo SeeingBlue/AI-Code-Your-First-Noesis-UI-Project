@@ -1,0 +1,25 @@
+<vdctx:StationRankingsRootViewModel xmlns:vdctx="clr-namespace:NoesisStudioInternals" remaining="01h 10m" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <vdctx:StationRankingsRootViewModel.reward>
+    <vdctx:StationRankingsItemData rarityHexColor="#FFFFC669" name="Basher Hammer" iconAddress="CustomUI/TutorialResources/weapon_hammer_basher.png" rarity="Legendary" powerLevel="666" accuracyLevel="777">
+      <vdctx:StationRankingsItemData.rarityStars>
+        <system:Single>0</system:Single>
+        <system:Single>0</system:Single>
+        <system:Single>0</system:Single>
+        <system:Single>0</system:Single>
+        <system:Single>0</system:Single>
+      </vdctx:StationRankingsItemData.rarityStars>
+    </vdctx:StationRankingsItemData>
+  </vdctx:StationRankingsRootViewModel.reward>
+  <vdctx:StationRankingsRootViewModel.leaderboard>
+    <vdctx:StationRankingsLeaderboardEntry name="Player One" position="1" score="999"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Two" position="2" score="888"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Three" position="3" score="777"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Four" position="4" score="666"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Five" position="5" score="555"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Six" position="6" score="444"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Seven" position="7" score="333"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Eight" position="8" score="222"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Nine" position="9" score="111"/>
+    <vdctx:StationRankingsLeaderboardEntry name="Player Ten" position="10" score="000"/>
+  </vdctx:StationRankingsRootViewModel.leaderboard>
+</vdctx:StationRankingsRootViewModel>

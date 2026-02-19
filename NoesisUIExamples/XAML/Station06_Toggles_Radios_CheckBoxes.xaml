@@ -1,0 +1,508 @@
+<Page
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  mc:Ignorable="d" xmlns:b="http://schemas.microsoft.com/xaml/behaviors" d:DesignWidth="1024" d:DesignHeight="1024" d:DataContext="Station06ViewData" xmlns:noesis="clr-namespace:NoesisGUIExtensions" Width="800" Height="800">
+  <Page.Resources>
+    <ResourceDictionary>
+      <ControlTemplate x:Key="Toggle_Button1_Template" TargetType="ToggleButton">
+        <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+          <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="CheckStates">
+              <VisualState x:Name="Unchecked">
+                <Storyboard>
+                  <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)">
+                    <LinearDoubleKeyFrame KeyTime="00:00:00" Value="16"/>
+                    <LinearDoubleKeyFrame KeyTime="00:00:00.5000000" Value="-16"/>
+                  </DoubleAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Slide_Bar" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FF172231"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FF303030"/>
+                  </ColorAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(Shape.Fill).(GradientBrush.GradientStops)[0].(GradientStop.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FFA1F1FF"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FFC6D9DD"/>
+                  </ColorAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(Shape.Fill).(GradientBrush.GradientStops)[1].(GradientStop.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FF1AB8C3"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FF80A5A8"/>
+                  </ColorAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FF0E7793"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FF587480"/>
+                  </ColorAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Slide_Bar" Storyboard.TargetProperty="(Shape.Fill).(GradientBrush.GradientStops)[1].(GradientStop.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FF0E7793"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FF455055"/>
+                  </ColorAnimationUsingKeyFrames>
+                </Storyboard>
+              </VisualState>
+              <VisualState x:Name="Checked">
+                <Storyboard>
+                  <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)">
+                    <LinearDoubleKeyFrame KeyTime="00:00:00" Value="-16"/>
+                    <LinearDoubleKeyFrame KeyTime="00:00:00.5000000" Value="16"/>
+                  </DoubleAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(Shape.Fill).(GradientBrush.GradientStops)[0].(GradientStop.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="{DynamicResource }"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FFA1F1FF"/>
+                  </ColorAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(Shape.Fill).(GradientBrush.GradientStops)[1].(GradientStop.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FF80A5A8"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FF1AB8C3"/>
+                  </ColorAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Thumb" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FF587480"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FF0E7793"/>
+                  </ColorAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Slide_Bar" Storyboard.TargetProperty="(Shape.Fill).(GradientBrush.GradientStops)[1].(GradientStop.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FF455055"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FF0E7793"/>
+                  </ColorAnimationUsingKeyFrames>
+                  <ColorAnimationUsingKeyFrames Storyboard.TargetName="Slide_Bar" Storyboard.TargetProperty="(Shape.Stroke).(SolidColorBrush.Color)">
+                    <LinearColorKeyFrame KeyTime="00:00:00" Value="#FF172231"/>
+                    <LinearColorKeyFrame KeyTime="00:00:00.5000000" Value="#FF172231"/>
+                  </ColorAnimationUsingKeyFrames>
+                </Storyboard>
+              </VisualState>
+              <VisualState x:Name="Indeterminate"/>
+            </VisualStateGroup>
+          </VisualStateManager.VisualStateGroups>
+          <Grid >
+            <Rectangle x:Name="Slide_Bar" Height="22" StrokeThickness="3" Width="68">
+              <Rectangle.Stroke>
+                <SolidColorBrush/>
+              </Rectangle.Stroke>
+              <Rectangle.Fill>
+                <RadialGradientBrush>
+                  <GradientStop Color="#FF000000" Offset="0"/>
+                  <GradientStop Color="#FF455055" Offset="1"/>
+                </RadialGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle x:Name="Thumb" Width="37" Height="27" StrokeThickness="3" RadiusX="2" RadiusY="2">
+              <Rectangle.Stroke>
+                <SolidColorBrush Color="#FF587480"/>
+              </Rectangle.Stroke>
+              <Rectangle.RenderTransform>
+                <TransformGroup>
+                  <ScaleTransform/>
+                  <SkewTransform/>
+                  <RotateTransform/>
+                  <TranslateTransform X="-16"/>
+                </TransformGroup>
+              </Rectangle.RenderTransform>
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFC6D9DD" Offset="0"/>
+                  <GradientStop Color="#FF80A5A8" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Grid>
+        </Border>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked"/>
+          <Trigger Value="True" Property="IsMouseOver"/>
+          <Trigger Value="True" Property="IsPressed"/>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Radio_Button1_Template" TargetType="RadioButton">
+        <DockPanel Background="#00FFFFFF">
+          <Grid Height="45" UseLayoutRounding="False" Width="45" DockPanel.Dock="Left">
+            <Rectangle x:Name="OptionBorder" Stroke="#FF303030" Fill="#FF4A5557" StrokeThickness="3" RadiusX="10" RadiusY="10"/>
+            <Rectangle x:Name="OptionMark" Width="31" Height="31" Stroke="#FF127FAE" StrokeThickness="3" RadiusX="6" RadiusY="6" Visibility="Collapsed">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#A1F1FF" Offset="0"/>
+                  <GradientStop Color="#1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Grid>
+          <TextBlock Text="Small" TextWrapping="Wrap" Foreground="#FF3A3732" FontSize="26" FontFamily="Bahnschrift" FontWeight="DemiBold" Margin="30,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Radio_Button2_Template" TargetType="RadioButton">
+        <DockPanel Background="#00FFFFFF">
+          <Grid Height="45" UseLayoutRounding="False" Width="45" DockPanel.Dock="Left">
+            <Rectangle x:Name="OptionBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Rectangle x:Name="OptionMark" RadiusX="6" RadiusY="6" Stroke="#FF127FAE" StrokeThickness="3" Height="31" Width="31" Visibility="Collapsed">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Grid>
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Medium" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" Margin="30,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Radio_Button3_Template" TargetType="RadioButton">
+        <DockPanel Background="#00FFFFFF">
+          <Grid Height="45" UseLayoutRounding="False" Width="45" DockPanel.Dock="Left">
+            <Rectangle x:Name="OptionBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Rectangle x:Name="OptionMark" RadiusX="6" RadiusY="6" Stroke="#FF127FAE" StrokeThickness="3" Height="31" Width="31" Visibility="Collapsed">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Grid>
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Large" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" Margin="30,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Check_Box1_Template" TargetType="CheckBox">
+        <DockPanel Background="#00FFFFFF">
+          <TextBlock Text="Color Cube" TextWrapping="Wrap" FontSize="26" FontFamily="Bahnschrift" FontWeight="DemiBold" Foreground="#FF3A3732" VerticalAlignment="Center"/>
+          <Grid Height="45" UseLayoutRounding="False" Width="45" DockPanel.Dock="Left" HorizontalAlignment="Right">
+            <Rectangle x:Name="CheckBorder" StrokeThickness="3" RadiusX="10" RadiusY="10" Fill="#FF4A5557" Stroke="#FF303030"/>
+            <Path x:Name="CheckMark" Stretch="Fill" Data="M13.0556,6.74243 34.4695,34.9745 98.7114,-23.6615 125.479,2.39902 39.823,61.035 -11.0352,24.116z" Stroke="#FF127FAE" StrokeThickness="3" Width="52" Height="41" Margin="-2.5,-2.5,-4.5,7.5" d:IsShapeOutlineCentered="True" StrokeMiterLimit="9" Visibility="Collapsed">
+              <Path.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#A1F1FF" Offset="0"/>
+                  <GradientStop Color="#1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Path.Fill>
+            </Path>
+          </Grid>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="CheckMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Check_Box2_Template" TargetType="CheckBox">
+        <DockPanel Background="#00FFFFFF">
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Check Box 2" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" VerticalAlignment="Center"/>
+          <Grid Height="45" UseLayoutRounding="False" Width="45" HorizontalAlignment="Right" DockPanel.Dock="Left">
+            <Rectangle x:Name="CheckBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Path x:Name="CheckMark" Data="M13.0556,6.74243 34.4695,34.9745 98.7114,-23.6615 125.479,2.39902 39.823,61.035 -11.0352,24.116z" Stroke="#FF127FAE" StrokeMiterLimit="9" Stretch="Fill" StrokeThickness="3" Height="41" Width="52" Margin="-2.5,-2.5,-4.5,7.5" Visibility="Collapsed">
+              <Path.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Path.Fill>
+            </Path>
+          </Grid>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="CheckMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Radio_Button4_Template" TargetType="RadioButton">
+        <DockPanel Background="#00FFFFFF">
+          <Grid Height="45" UseLayoutRounding="False" Width="45" DockPanel.Dock="Left">
+            <Rectangle x:Name="OptionBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Rectangle x:Name="OptionMark" RadiusX="6" RadiusY="6" Stroke="#FF127FAE" StrokeThickness="3" Height="31" Width="31" Visibility="Collapsed">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Grid>
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Player Healthbar" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" Margin="30,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Radio_Button5_Template" TargetType="RadioButton">
+        <DockPanel Background="#00FFFFFF">
+          <Grid Height="45" UseLayoutRounding="False" Width="45" DockPanel.Dock="Left">
+            <Rectangle x:Name="OptionBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Rectangle x:Name="OptionMark" RadiusX="6" RadiusY="6" Stroke="#FF127FAE" StrokeThickness="3" Height="31" Width="31" Visibility="Collapsed">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Grid>
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Enemy Healthbar" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" Margin="30,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Radio_Button6_Template" TargetType="RadioButton">
+        <DockPanel Background="#00FFFFFF">
+          <Grid Height="45" UseLayoutRounding="False" Width="45" DockPanel.Dock="Left">
+            <Rectangle x:Name="OptionBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Rectangle x:Name="OptionMark" RadiusX="6" RadiusY="6" Stroke="#FF127FAE" StrokeThickness="3" Height="31" Width="31" Visibility="Collapsed">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Grid>
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Allies Healthbar" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" Margin="30,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Radio_Button7_Template" TargetType="RadioButton">
+        <DockPanel Background="#00FFFFFF">
+          <Grid Height="45" UseLayoutRounding="False" Width="45" DockPanel.Dock="Left">
+            <Rectangle x:Name="OptionBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Rectangle x:Name="OptionMark" RadiusX="6" RadiusY="6" Stroke="#FF127FAE" StrokeThickness="3" Height="31" Width="31" Visibility="Collapsed">
+              <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+          </Grid>
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Big lock on target" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" Margin="30,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="OptionMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="OptionBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Check_Box3_Template" TargetType="CheckBox">
+        <DockPanel Background="#00FFFFFF">
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Alert when friends are online" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" VerticalAlignment="Center"/>
+          <Grid Height="45" UseLayoutRounding="False" Width="45" HorizontalAlignment="Right" DockPanel.Dock="Left">
+            <Rectangle x:Name="CheckBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Path x:Name="CheckMark" Data="M13.0556,6.74243 34.4695,34.9745 98.7114,-23.6615 125.479,2.39902 39.823,61.035 -11.0352,24.116z" Stroke="#FF127FAE" StrokeMiterLimit="9" Stretch="Fill" StrokeThickness="3" Height="41" Width="52" Margin="-2.5,-2.5,-4.5,7.5" Visibility="Collapsed">
+              <Path.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Path.Fill>
+            </Path>
+          </Grid>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="CheckMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Check_Box4_Template" TargetType="CheckBox">
+        <DockPanel Background="#00FFFFFF">
+          <TextBlock FontSize="26" FontFamily="Bahnschrift" Text="Alert when raids are available" Foreground="#FF3A3732" TextWrapping="Wrap" FontWeight="DemiBold" VerticalAlignment="Center"/>
+          <Grid Height="45" UseLayoutRounding="False" Width="45" HorizontalAlignment="Right" DockPanel.Dock="Left">
+            <Rectangle x:Name="CheckBorder" RadiusX="10" RadiusY="10" Stroke="#FF303030" StrokeThickness="3" Fill="#FF4A5557"/>
+            <Path x:Name="CheckMark" Data="M13.0556,6.74243 34.4695,34.9745 98.7114,-23.6615 125.479,2.39902 39.823,61.035 -11.0352,24.116z" Stroke="#FF127FAE" StrokeMiterLimit="9" Stretch="Fill" StrokeThickness="3" Height="41" Width="52" Margin="-2.5,-2.5,-4.5,7.5" Visibility="Collapsed">
+              <Path.Fill>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                  <GradientStop Color="#FFA1F1FF" Offset="0"/>
+                  <GradientStop Color="#FF1AB8C3" Offset="1"/>
+                </LinearGradientBrush>
+              </Path.Fill>
+            </Path>
+          </Grid>
+        </DockPanel>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsChecked">
+            <Setter TargetName="CheckMark" Value="Visible" Property="Visibility"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="CheckBorder" Property="Stroke" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </Page.Resources>
+  <Viewbox Stretch="Uniform">
+    <Grid Width="1100" Height="1000">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="516*"/>
+        <ColumnDefinition Width="584*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="80*"/>
+        <RowDefinition Height="920*"/>
+      </Grid.RowDefinitions>
+    <Rectangle x:Name="Pop_Up_Background" RadiusX="30" RadiusY="30" Fill="#FFA6D8E5" Stroke="#FFEAFFFD" StrokeThickness="10" Grid.RowSpan="2" Margin="0" Grid.ColumnSpan="2"/>
+    <Path x:Name="Title_Bar" Data="M34,4 1066,4C1082.57,4 1096,17.4315 1096,34L1096,76 4,76 4,34C4,17.4315 17.4315,4 34,4z" Stroke="#FF041B4E" Stretch="Fill" StrokeThickness="8" Fill="#FF172E60" Height="79.99999" Width="1100" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2" Margin="0,-1,0,1"/>
+    <TextBlock Text="TOGGLES, RADIOS &amp; CHECKBOXES" TextWrapping="Wrap" Foreground="#FFDBF3F4" FontSize="45" FontFamily="Fonts/#Roboto" Margin="32,15,0,15" Grid.ColumnSpan="2"/>
+    <Grid x:Name="Options_Grid" Grid.Row="1" Width="410" Height="650" VerticalAlignment="Top" Margin="13,65,0,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="203*"/>
+        <RowDefinition Height="325*"/>
+        <RowDefinition Height="122*"/>
+      </Grid.RowDefinitions>
+      <Rectangle x:Name="Options_Panel" Stroke="#FFDFC094" StrokeThickness="6" RadiusX="30" RadiusY="30" Grid.RowSpan="3" Margin="0">
+        <Rectangle.Fill>
+          <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+            <GradientStop Color="#FFFFF1C9" Offset="0"/>
+            <GradientStop Color="#FFF2D7B3" Offset="1"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+      <StackPanel x:Name="Toggle_Text_Stack" HorizontalAlignment="Left">
+        <TextBlock x:Name="Options" Text="CUBE OPTIONS" TextWrapping="Wrap" FontFamily="Fonts/#Anton" FontSize="55" Foreground="#FF3A3732" Margin="30,30,0,0"/>
+        <TextBlock x:Name="Toggle1" Text="Rotate" TextWrapping="Wrap" Foreground="#FF3A3732" FontFamily="Bahnschrift" FontSize="26" FontWeight="DemiBold" Margin="30,30,0,0"/>
+      </StackPanel>
+      <StackPanel x:Name="Toggle_Button_Stack" HorizontalAlignment="Right" Margin="0,0,30,0">
+        <ToggleButton x:Name="ToggleRotationYaw" Content="ToggleButton" Margin="0,115,0,0" Template="{DynamicResource Toggle_Button1_Template}" IsChecked="{Binding Path=isRotating, Mode=TwoWay}"/>
+      </StackPanel>
+      <StackPanel x:Name="Radio_Button_Stack" Grid.Row="1" Margin="30,0,0,0" VerticalAlignment="Center">
+        <RadioButton x:Name="RadioButtonSmall" Template="{DynamicResource Radio_Button1_Template}" Content="RadioButton" IsChecked="{Binding Path=isSizeSmall, Mode=TwoWay}"/>
+        <RadioButton x:Name="RadioButtonMedium" Content="RadioButton" Template="{DynamicResource Radio_Button2_Template}" Margin="0,18,0,0" IsChecked="{Binding Path=isSizeMedium, Mode=TwoWay}"/>
+        <RadioButton x:Name="RadioButtonLarge" Content="RadioButton" Template="{DynamicResource Radio_Button3_Template}" Margin="0,18,0,0" IsChecked="{Binding Path=isSizeLarge, Mode=TwoWay}"/>
+      </StackPanel>
+      <StackPanel x:Name="Check_Box_Stack" Grid.Row="2" Margin="30,32,30,32" Height="45">
+        <CheckBox Content="CheckBox" Template="{DynamicResource Check_Box1_Template}" RenderTransformOrigin="0.5,0.5" IsChecked="{Binding Path=isColorEnabled, Mode=TwoWay}"/>
+      </StackPanel>
+      <Rectangle x:Name="Line1" Height="4" Grid.Row="1" VerticalAlignment="Top" Fill="#FFDEBF94"/>
+      <Rectangle x:Name="Line2" Height="4" Grid.Row="2" VerticalAlignment="Top" Fill="#FFDEBF94"/>
+    </Grid>
+    <Grid x:Name="Settings_Grid" Grid.Row="1" Grid.Column="1" Width="513" Height="775" VerticalAlignment="Top" Margin="0,65,49,0" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="253*"/>
+        <RowDefinition Height="336*"/>
+        <RowDefinition Height="186*"/>
+      </Grid.RowDefinitions>
+      <Rectangle x:Name="Settings_Panel" Stroke="#FFDFC094" StrokeThickness="6" RadiusX="30" RadiusY="30" Grid.RowSpan="3" Margin="0">
+        <Rectangle.Fill>
+          <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+            <GradientStop Color="#FFFFF1C9" Offset="0"/>
+            <GradientStop Color="#FFF2D7B3" Offset="1"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+      <StackPanel x:Name="Toggle_Text_Stack001" HorizontalAlignment="Left">
+        <TextBlock x:Name="Settings" Text="SETTINGS" TextWrapping="Wrap" FontFamily="Fonts/#Anton" FontSize="55" Foreground="#FF3A3732" Margin="30,30,0,0"/>
+        <TextBlock x:Name="SetandApply" Text="SET AND APPLY YOUR SETTINGS" TextWrapping="Wrap" Foreground="#FF3A3732" FontFamily="Fonts/#Anton" FontSize="26" Margin="30,0,0,0"/>
+        <TextBlock x:Name="Auto_Lock_on" Text="Auto Lock on" TextWrapping="Wrap" Foreground="#FF3A3732" FontFamily="Bahnschrift" FontSize="26" FontWeight="DemiBold" Margin="30,30,0,0"/>
+        <TextBlock x:Name="Zoomed_Camera" Text="Zoomed Camera" TextWrapping="Wrap" Foreground="#FF3A3732" FontFamily="Bahnschrift" FontSize="26" FontWeight="DemiBold" Margin="30,13,0,0"/>
+      </StackPanel>
+      <StackPanel x:Name="Toggle_Button_Stack001" HorizontalAlignment="Right" Margin="0,0,30,0">
+        <ToggleButton Content="ToggleButton" Margin="0,146,0,0" Template="{DynamicResource Toggle_Button1_Template}"/>
+        <ToggleButton Content="ToggleButton" Template="{DynamicResource Toggle_Button1_Template}" Margin="0,3,0,0"/>
+      </StackPanel>
+      <StackPanel x:Name="Radio_Button_Stack001" Grid.Row="1" Margin="30,0,0,0" VerticalAlignment="Center">
+        <TextBlock Text="HUD OVERLAYS" TextWrapping="Wrap" FontSize="26" FontFamily="Fonts/#Anton" Foreground="#FF3A3732"/>
+        <RadioButton Content="RadioButton" Template="{DynamicResource Radio_Button4_Template}" Margin="0,18,0,0"/>
+        <RadioButton Content="RadioButton" Template="{DynamicResource Radio_Button5_Template}" Margin="0,18,0,0"/>
+        <RadioButton Content="RadioButton" Template="{DynamicResource Radio_Button6_Template}" Margin="0,18,0,0"/>
+        <RadioButton Content="RadioButton" Template="{DynamicResource Radio_Button7_Template}" Margin="0,18,0,0"/>
+      </StackPanel>
+      <StackPanel x:Name="Check_Box_Stack001" Grid.Row="2" Margin="30,20,30,20">
+        <TextBlock Text="PUSH NOTIFICATIONS" TextWrapping="Wrap" FontFamily="Fonts/#Anton" Foreground="#FF3A3732" FontSize="26"/>
+        <CheckBox Content="CheckBox" Template="{DynamicResource Check_Box3_Template}"/>
+        <CheckBox Content="CheckBox" Template="{DynamicResource Check_Box4_Template}" Margin="0,18,0,0"/>
+      </StackPanel>
+      <Rectangle x:Name="Line3" Height="4" Grid.Row="1" VerticalAlignment="Top" Fill="#FFDEBF94"/>
+      <Rectangle x:Name="Line4" Height="4" Grid.Row="2" VerticalAlignment="Top" Fill="#FFDEBF94"/>
+    </Grid>
+    </Grid>
+  </Viewbox>
+</Page>

@@ -1,0 +1,7 @@
+<Class Name="Station06ViewEvents">
+  <Property Name="rotateToggleChecked" Type="Command"/>
+  <Property Name="colorCheckboxChecked" Type="Command"/>
+  <Property Name="smallRadioChecked" Type="Command"/>
+  <Property Name="mediumRadioChecked" Type="Command"/>
+  <Property Name="largeRadioChecked" Type="Command"/>
+</Class>

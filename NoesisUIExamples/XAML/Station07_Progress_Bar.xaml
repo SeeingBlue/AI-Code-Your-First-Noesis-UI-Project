@@ -1,0 +1,162 @@
+<Page
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  mc:Ignorable="d" xmlns:b="http://schemas.microsoft.com/xaml/behaviors" d:DataContext="Station07DataViewData" d:DesignWidth="1024" d:DesignHeight="1024" Width="800" Height="800">
+  <Page.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="GlobalResources.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <!-- Local progress bar templates (specific to this view) -->
+      <ControlTemplate x:Key="Progress_Bar1_Template" TargetType="ProgressBar">
+        <Grid ClipToBounds="False">
+          <Path x:Name="PART_Track" Data="M-13,0.5 384,3 376,67 -13,67z" Stroke="#FF152B2A" Stretch="Fill" StrokeThickness="6" Margin="-20,0,0,0">
+            <Path.Fill>
+              <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#FF3A9E92" Offset="0"/>
+                <GradientStop Color="#FF183531" Offset="1"/>
+              </LinearGradientBrush>
+            </Path.Fill>
+          </Path>
+          <Border x:Name="Back_Border" Width="340" Height="23" Background="#FF112423" Margin="15,18,26,20" HorizontalAlignment="Left"/>
+          <Border x:Name="PART_Indicator" Height="23" Margin="15,18,26,20" HorizontalAlignment="Left" Width="248.27">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0.186429,0" EndPoint="1.08523,0">
+                <GradientStop Color="#C34343" Offset="0"/>
+                <GradientStop Color="#FFFFFFFF" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+          </Border>
+          <Border x:Name="Outline" BorderThickness="3,3,3,3" Width="340" Height="27" BorderBrush="#FF3F0808" HorizontalAlignment="Left" Margin="15,16.5,26,18.5"/>
+        </Grid>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Destroy_Bar1_Template" TargetType="ProgressBar">
+        <Grid ClipToBounds="False">
+          <Path x:Name="PART_Track" Data="M-13,0.5 384,3 376,67 -13,67z" Stroke="#FF152B2A" Stretch="Fill" StrokeThickness="6" Margin="-20,0,0,0">
+            <Path.Fill>
+              <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#FF3A9E92" Offset="0"/>
+                <GradientStop Color="#FF183531" Offset="1"/>
+              </LinearGradientBrush>
+            </Path.Fill>
+          </Path>
+          <Border x:Name="Back_Border" Background="#FF112423" Height="23" Width="340" Margin="15,18,26,20" HorizontalAlignment="Left"/>
+          <Border x:Name="PART_Indicator" Height="23" Width="248.27" Margin="15,18,26,20" HorizontalAlignment="Left">
+            <Panel.Background>
+              <LinearGradientBrush StartPoint="0.186429,0" EndPoint="1.08523,0">
+                <GradientStop Color="#43C387" Offset="0"/>
+                <GradientStop Color="#FFFFFFFF" Offset="1"/>
+              </LinearGradientBrush>
+            </Panel.Background>
+          </Border>
+          <Border x:Name="Outline" BorderThickness="3" Height="27" Width="340" Margin="15,16.5,26,18.5" HorizontalAlignment="Left" BorderBrush="#FF113122"/>
+        </Grid>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Disabled_Bar1_Template" TargetType="ProgressBar">
+        <Grid ClipToBounds="False">
+          <Path x:Name="PART_Track" Data="M-13,0.5 384,3 376,67 -13,67z" Stroke="#FF152B2A" Stretch="Fill" StrokeThickness="6" Margin="-20,0,0,0">
+            <Path.Fill>
+              <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#FF3A9E92" Offset="0"/>
+                <GradientStop Color="#FF183531" Offset="1"/>
+              </LinearGradientBrush>
+            </Path.Fill>
+          </Path>
+          <Border x:Name="Back_Border" Background="#FF112423" Height="23" Width="340" Margin="15,18,26,20" HorizontalAlignment="Left"/>
+          <Border x:Name="PART_Indicator" Height="23" Width="248.27" Margin="15,18,26,20" HorizontalAlignment="Left">
+            <Panel.Background>
+              <LinearGradientBrush StartPoint="0.186429,0" EndPoint="1.08523,0">
+                <GradientStop Color="#FF791A" Offset="0"/>
+                <GradientStop Color="#FFFFFFFF" Offset="1"/>
+              </LinearGradientBrush>
+            </Panel.Background>
+          </Border>
+          <Border x:Name="Outline" BorderThickness="3" Height="27" Width="340" Margin="15,16.5,26,18.5" HorizontalAlignment="Left" BorderBrush="#FF70360C"/>
+        </Grid>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </Page.Resources>
+  <Viewbox Stretch="Uniform">
+    <Grid Width="1000" Height="1000">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="80*"/>
+        <RowDefinition Height="920*"/>
+      </Grid.RowDefinitions>
+      <Rectangle x:Name="Pop_Up_Background" RadiusX="30" RadiusY="30" Fill="#FFA6D8E5" Stroke="#FFEAFFFD" StrokeThickness="10" Grid.RowSpan="2"/>
+      <Path x:Name="Title_Bar" Data="M34,4 966,4C982.569,4 996,17.4315 996,34L996,76 4,76 4,34C4,17.4315 17.4315,4 34,4z" Stroke="#FF041B4E" Stretch="Fill" StrokeThickness="8" Fill="#FF172E60" Height="71.99121" VerticalAlignment="Top" Margin="0,-1,0,644" Grid.RowSpan="2"/>
+      <TextBlock Text="CUSTOM UI TEXTURED BUTTON" TextWrapping="Wrap" Foreground="#FFDBF3F4" FontSize="42" FontFamily="Fonts/#Roboto" Margin="32,10,0,13"/>
+      <Border x:Name="Timer_Label" Background="#FFD32F2F" CornerRadius="6" Padding="12,6" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,30,0" Grid.Row="0" Visibility="Collapsed">
+        <TextBlock Text="ENDS IN 04:38" FontFamily="Fonts/#Anton" FontSize="24" Foreground="White" FontWeight="Bold"/>
+      </Border>
+      <Grid x:Name="Custom_UI_Texttured_Button" Grid.Row="1" Width="860" Height="700" ClipToBounds="False" Margin="27,16,26,16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="223*"/>
+        <RowDefinition Height="223*"/>
+        <RowDefinition Height="224*"/>
+      </Grid.RowDefinitions>
+      <Rectangle x:Name="Panel" StrokeMiterLimit="22" Stroke="#FFDFC094" StrokeThickness="6" RadiusX="30" RadiusY="30" Grid.RowSpan="3" Margin="0">
+        <Rectangle.Fill>
+          <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+            <GradientStop Color="#FFFFF1C9" Offset="0"/>
+            <GradientStop Color="#FFF2D7B3" Offset="1"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+      <Grid x:Name="Repair_Grid" VerticalAlignment="Bottom" ClipToBounds="False">
+        <Grid Margin="24,0,314,0" VerticalAlignment="Bottom" ClipToBounds="False">
+          <TextBlock Text="NEED REPAIR!" TextWrapping="Wrap" FontFamily="Fonts/#Anton" Foreground="#FF552424" FontSize="30" Margin="147,20,0,0"/>
+          <ProgressBar x:Name="Repair_Progress_Bar" Width="387" Height="70" Margin="135,56,0,33" Template="{DynamicResource Progress_Bar1_Template}" Value="{Binding Path=progression[0]}" Minimum="{Binding Path=minValue}" Maximum="{Binding Path=maxValue}"/>
+          <Rectangle x:Name="Item_Box_Panel" Height="104" Width="104" Fill="#FFFFF8DD" StrokeThickness="7" Stroke="#FFCFC7AF" RadiusX="24" RadiusY="24" RenderTransformOrigin="0.5,0.5" Margin="28,35,390,20">
+            <Rectangle.RenderTransform>
+              <TransformGroup>
+                <ScaleTransform/>
+                <SkewTransform/>
+                <RotateTransform Angle="-3"/>
+                <TranslateTransform/>
+              </TransformGroup>
+            </Rectangle.RenderTransform>
+          </Rectangle>
+          <Image x:Name="img_Sword_BlackSteel" Source="CustomUI/TutorialResources/weapon_sword_blacksteel.png" HorizontalAlignment="Left" Width="160"/>
+        </Grid>
+        <Button x:Name="btn_Repair" Width="208" Content="REPAIR" Tag="Blue" Margin="592,14,60,0" Style="{DynamicResource Dynamic_btn}" Command="{Binding Path=events.toggleRepair}" VerticalAlignment="Center" Height="80"/>
+      </Grid>
+      <Grid x:Name="Destroy_Grid" Grid.Row="1" ClipToBounds="False">
+        <Grid Margin="24,0,314,0" VerticalAlignment="Center" ClipToBounds="False">
+          <ProgressBar x:Name="Destroy_Progress_Bar" Width="387" Height="70" Margin="135,56,0,33" Template="{DynamicResource Destroy_Bar1_Template}" Value="{Binding Path=progression[1]}" Minimum="{Binding Path=minValue}" Maximum="{Binding Path=maxValue}"/>
+          <Rectangle x:Name="Item_Box_Panel001" Height="104" Width="104" Fill="#FFFFF8DD" StrokeThickness="7" Stroke="#FFCFC7AF" RadiusX="24" RadiusY="24" RenderTransformOrigin="0.5,0.5" Margin="28,35,390,20">
+            <Rectangle.RenderTransform>
+              <TransformGroup>
+                <ScaleTransform/>
+                <SkewTransform/>
+                <RotateTransform Angle="-3"/>
+                <TranslateTransform/>
+              </TransformGroup>
+            </Rectangle.RenderTransform>
+          </Rectangle>
+          <Image x:Name="img_Hammer_Basher" Source="CustomUI/TutorialResources/weapon_hammer_basher.png" HorizontalAlignment="Left" Width="160"/>
+        </Grid>
+        <Button x:Name="btn_Destroy" Width="208" Content="DESTROY" Tag="Red" Height="80" Margin="592,25,60,0" Style="{DynamicResource Dynamic_btn}" VerticalAlignment="Center" Command="{Binding Path=events.toggleDestroy}"/>
+      </Grid>
+      <Grid x:Name="Disabled_Grid" VerticalAlignment="Bottom" Grid.Row="2" ClipToBounds="False">
+        <Grid Margin="24,0,314,0" VerticalAlignment="Top" ClipToBounds="False">
+          <ProgressBar x:Name="Disable_Progress_Bar" Width="387" Height="70" Margin="135,56,0,33" Template="{DynamicResource Disabled_Bar1_Template}" Value="{Binding Path=progression[2]}" Minimum="{Binding Path=minValue}" Maximum="{Binding Path=maxValue}"/>
+          <Rectangle x:Name="Item_Box_Panel002" Height="104" Width="104" Fill="#FFFFF8DD" StrokeThickness="7" Stroke="#FFCFC7AF" RadiusX="24" RadiusY="24" RenderTransformOrigin="0.5,0.5" Margin="28,35,390,20">
+            <Rectangle.RenderTransform>
+              <TransformGroup>
+                <ScaleTransform/>
+                <SkewTransform/>
+                <RotateTransform Angle="-3"/>
+                <TranslateTransform/>
+              </TransformGroup>
+            </Rectangle.RenderTransform>
+          </Rectangle>
+          <Image x:Name="img_Sword_Edge" Source="CustomUI/TutorialResources/weapon_sword_edge.png" HorizontalAlignment="Left" Width="160"/>
+        </Grid>
+        <Button x:Name="btn_Disabled" Width="208" Height="80" Margin="592,51,60,75" Style="{DynamicResource Dynamic_btn}" Tag="Disabled" Command="{Binding Path=events.toggleDisabled}" Content="REPAIR"/>
+      </Grid>
+    </Grid>
+    </Grid>
+  </Viewbox>
+</Page>

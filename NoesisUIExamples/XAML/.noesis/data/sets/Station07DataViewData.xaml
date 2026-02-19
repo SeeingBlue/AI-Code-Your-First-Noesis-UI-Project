@@ -1,0 +1,14 @@
+<vdctx:Station07DataView xmlns:vdctx="clr-namespace:NoesisStudioInternals" maxValue="100" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <vdctx:Station07DataView.progression>
+    <system:Single>33</system:Single>
+    <system:Single>80</system:Single>
+    <system:Single>50</system:Single>
+  </vdctx:Station07DataView.progression>
+  <vdctx:Station07DataView.events>
+    <vdctx:Station07DataViewEvents>
+      <vdctx:Station07DataViewEvents.station07ToggleState>
+        <MessageCommand Message="Command Executed" IsEnabled="True"/>
+      </vdctx:Station07DataViewEvents.station07ToggleState>
+    </vdctx:Station07DataViewEvents>
+  </vdctx:Station07DataView.events>
+</vdctx:Station07DataView>

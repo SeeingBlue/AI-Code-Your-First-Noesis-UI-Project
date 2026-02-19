@@ -1,0 +1,6 @@
+<Class Name="StationQuestTrackerRequirementData">
+  <Property Name="id" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="description" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="isCompleted" Type="Boolean"/>
+  <Property Name="events" Type="Object" SubType="NoesisStudioInternals.StationQuestTrackerRequirementDataEvents"/>
+</Class>

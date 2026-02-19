@@ -1,0 +1,5 @@
+<Project>
+  <Assembly></Assembly>
+  <DefaultDataNamespace></DefaultDataNamespace>
+  <StartupDocument>MainPage.xaml</StartupDocument>
+</Project>

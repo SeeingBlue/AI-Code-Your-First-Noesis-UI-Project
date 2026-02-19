@@ -1,0 +1,6 @@
+<Class Name="Station07DataView">
+  <Property Name="progression" Type="Collection" SubType="Single" CollectionMinItemCount="0" CollectionMaxItemCount="10"/>
+  <Property Name="minValue" Type="Number" NumberMinValue="0" NumberMaxValue="100" NumberDecimalCount="0"/>
+  <Property Name="maxValue" Type="Number" NumberMinValue="0" NumberMaxValue="100" NumberDecimalCount="0"/>
+  <Property Name="events" Type="Object" SubType="NoesisStudioInternals.Station07DataViewEvents"/>
+</Class>

@@ -1,0 +1,153 @@
+<Page
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  mc:Ignorable="d" xmlns:noesis="clr-namespace:NoesisGUIExtensions" xmlns:b="http://schemas.microsoft.com/xaml/behaviors" d:DataContext="SphereDataViewData" d:DesignWidth="1024" d:DesignHeight="1024" Width="800" Height="800">
+  <Page.Resources>
+    <ResourceDictionary>
+      <ControlTemplate x:Key="Text1" TargetType="Button">
+        <Border x:Name="BackgroundBorder" Background="#FF2F3F4F" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+          <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="BackgroundBorder" Property="Background" Value="#FF778899"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="BackgroundBorder" Property="Background" Value="#FF708090"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Blue_btn" TargetType="Button">
+        <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+          <Grid x:Name="Button_Content">
+            <Grid x:Name="Default">
+              <Image x:Name="img_Button" Margin="-16" Source="CustomUI/TutorialResources/button_accept.png" Stretch="Fill"/>
+              <TextBlock x:Name="BLUE" Stroke="#FF004999" FontSize="30" FontFamily="Fonts/#Anton" Text="BLUE" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <Grid x:Name="Hover" Opacity="0">
+              <Image x:Name="img_Button001" BlendingMode="Screen" Margin="-16" Source="CustomUI/TutorialResources/button_accept.png" Stretch="Fill"/>
+              <TextBlock x:Name="BLUE1" Stroke="#FF4386DD" FontSize="30" FontFamily="Fonts/#Anton" Text="BLUE" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <Grid x:Name="Pressed" Opacity="0">
+              <Image x:Name="img_Button002" BlendingMode="Multiply" Margin="-16" Source="CustomUI/TutorialResources/button_accept.png" Stretch="Fill"/>
+              <TextBlock x:Name="BLUE2" Stroke="#FF012955" FontSize="30" FontFamily="Fonts/#Anton" Text="BLUE" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="Hover" Value="1" Property="Opacity"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="Pressed" Value="1" Property="Opacity"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Purple_btn" TargetType="Button">
+        <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+          <Grid x:Name="Button_Content">
+            <Grid x:Name="Default">
+              <Image x:Name="img_Button" Margin="-16" Source="CustomUI/TutorialResources/button_purple.png" Stretch="Fill"/>
+              <TextBlock x:Name="PURPLE" FontSize="30" FontFamily="Fonts/#Anton" Text="PURPLE" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#FF500E89"/>
+            </Grid>
+            <Grid x:Name="Hover" Opacity="0">
+              <Image x:Name="img_Button001" BlendingMode="Screen" Margin="-16" Source="CustomUI/TutorialResources/button_purple.png" Stretch="Fill"/>
+              <TextBlock x:Name="PURPLE1" FontSize="30" FontFamily="Fonts/#Anton" Text="PURPLE" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#FF8E3DD3"/>
+            </Grid>
+            <Grid x:Name="Pressed" Opacity="0">
+              <Image x:Name="img_Button002" BlendingMode="Multiply" Margin="-16" Source="CustomUI/TutorialResources/button_purple.png" Stretch="Fill"/>
+              <TextBlock x:Name="PURPLE2" FontSize="30" FontFamily="Fonts/#Anton" Text="PURPLE" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#FF32144B"/>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="Hover" Value="1" Property="Opacity"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="Pressed" Value="1" Property="Opacity"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+      <ControlTemplate x:Key="Green_btn" TargetType="Button">
+        <Border x:Name="BackgroundBorder" Padding="{TemplateBinding Padding}" CornerRadius="2,2,2,2">
+          <Grid x:Name="Button_Content">
+            <Grid x:Name="Default">
+              <Image x:Name="img_Button" Margin="-16" Source="CustomUI/TutorialResources/button_green.png" Stretch="Fill"/>
+              <TextBlock x:Name="GREEN" FontSize="30" FontFamily="Fonts/#Anton" Text="GREEN" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#FF185E2D"/>
+            </Grid>
+            <Grid x:Name="Hover" Opacity="0">
+              <Image x:Name="img_Button001" BlendingMode="Screen" Margin="-16" Source="CustomUI/TutorialResources/button_green.png" Stretch="Fill"/>
+              <TextBlock x:Name="GREEN1" FontSize="30" FontFamily="Fonts/#Anton" Text="GREEN" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#FF32CA5F"/>
+            </Grid>
+            <Grid x:Name="Pressed" Opacity="0">
+              <Image x:Name="img_Button002" BlendingMode="Multiply" Margin="-16" Source="CustomUI/TutorialResources/button_green.png" Stretch="Fill"/>
+              <TextBlock x:Name="GREEN2" FontSize="30" FontFamily="Fonts/#Anton" Text="GREEN" Foreground="#FFFFFFFF" TextWrapping="Wrap" StrokeThickness="10" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#FF0E4E21"/>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <ControlTemplate.Triggers>
+          <Trigger Value="True" Property="IsMouseOver">
+            <Setter TargetName="Hover" Value="1" Property="Opacity"/>
+          </Trigger>
+          <Trigger Value="True" Property="IsPressed">
+            <Setter TargetName="Pressed" Value="1" Property="Opacity"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </Page.Resources>
+  <Viewbox>
+    <Grid>
+      <Rectangle x:Name="Pop_Up_Background" RadiusX="30" RadiusY="30" Fill="#FFA6D8E5" Stroke="#FFEAFFFD" StrokeThickness="10"/>
+      <Path x:Name="Title_Bar" Data="M34,4 966,4C982.569,4 996,17.4315 996,34L996,76 4,76 4,34C4,17.4315 17.4315,4 34,4z" Stroke="#FF041B4E" Stretch="Fill" StrokeThickness="8" Fill="#FF172E60" Height="79.99999" Width="1000" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,765"/>
+      <TextBlock Text="LIGHT THE SPHERE DIALOG" TextWrapping="Wrap" Foreground="#FFDBF3F4" FontSize="45" FontFamily="Fonts/#Roboto" Margin="32,15,0,775"/>
+      <Grid x:Name="Choose_Color_PopUp" Width="740" Height="250" VerticalAlignment="Bottom" Margin="130,0,130,455">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="111*"/>
+          <RowDefinition Height="139*"/>
+        </Grid.RowDefinitions>
+        <Rectangle x:Name="Panel" Stroke="#FFDFC094" StrokeThickness="6" RadiusX="30" RadiusY="30" Grid.RowSpan="2" Margin="0">
+          <Rectangle.Fill>
+            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+              <GradientStop Color="#FFF1C9" Offset="0.004"/>
+              <GradientStop Color="#F2D7B3" Offset="1"/>
+            </LinearGradientBrush>
+          </Rectangle.Fill>
+        </Rectangle>
+        <TextBlock Text="CHOOSE YOUR PREFERED COLOR" TextWrapping="Wrap" Foreground="#FF3A3732" FontFamily="Fonts/#Anton" FontSize="55" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+        <Viewbox Height="66" Width="636" Margin="0,0,0,33" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1">
+          <Grid>
+            <Button x:Name="btn_Blue" Content="Button" Width="192" Height="66" Template="{DynamicResource Blue_btn}" Command="{Binding Path=events.colorSelectedEvent}" CommandParameter="Blue" Margin="0,0,444,0">
+              <b:Interaction.Triggers>
+                <b:EventTrigger x:Name="Sphere_to_Blue" EventName="Click">
+                  <b:ChangePropertyAction TargetName="Sphere" PropertyName="Fill" Value="#FF1792EA"/>
+                </b:EventTrigger>
+              </b:Interaction.Triggers>
+            </Button>
+            <Button x:Name="btn_Purple" Content="Button" Height="66" Template="{DynamicResource Purple_btn}" Width="192" Margin="222,0" Command="{Binding Path=events.colorSelectedEvent}" CommandParameter="Purple">
+              <b:Interaction.Triggers>
+                <b:EventTrigger x:Name="Sphere_to_Purple" EventName="Click">
+                  <b:ChangePropertyAction TargetName="Sphere" PropertyName="Fill" Value="#FF8934E7"/>
+                </b:EventTrigger>
+              </b:Interaction.Triggers>
+            </Button>
+            <Button x:Name="btn_Green" Width="192" Content="Button" Height="66" Template="{DynamicResource Green_btn}" Command="{Binding Path=events.colorSelectedEvent}" CommandParameter="Green" Margin="444,0,0,0">
+              <b:Interaction.Triggers>
+                <b:EventTrigger x:Name="Sphere_to_Green" EventName="Click">
+                  <b:ChangePropertyAction TargetName="Sphere" PropertyName="Fill" Value="#FF51C03D"/>
+                </b:EventTrigger>
+              </b:Interaction.Triggers>
+            </Button>
+          </Grid>
+        </Viewbox>
+      </Grid>
+    </Grid>
+  </Viewbox>
+</Page>

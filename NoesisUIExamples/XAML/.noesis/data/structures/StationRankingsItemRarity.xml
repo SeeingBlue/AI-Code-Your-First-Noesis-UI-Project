@@ -1,0 +1,7 @@
+<Enum Name="StationRankingsItemRarity">
+  <Item Name="Common" Value="0"/>
+  <Item Name="Uncommon" Value="1"/>
+  <Item Name="Rare" Value="2"/>
+  <Item Name="Epic" Value="3"/>
+  <Item Name="Legendary" Value="4"/>
+</Enum>

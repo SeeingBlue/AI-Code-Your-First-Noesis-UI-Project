@@ -1,0 +1,5 @@
+<Class Name="ItemGridEvents">
+  <Property Name="pagePreviousEvent" Type="Command"/>
+  <Property Name="pageNextEvent" Type="Command"/>
+  <Property Name="sortIndexChanged" Type="Command"/>
+</Class>

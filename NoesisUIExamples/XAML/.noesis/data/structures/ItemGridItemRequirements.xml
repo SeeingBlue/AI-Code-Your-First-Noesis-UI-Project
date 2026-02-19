@@ -1,0 +1,6 @@
+<Class Name="ItemGridItemRequirements">
+  <Property Name="level" Type="Number" NumberMinValue="0" NumberMaxValue="100" NumberDecimalCount="0"/>
+  <Property Name="rarityStars" Type="Collection" SubType="Single" CollectionMinItemCount="1" CollectionMaxItemCount="5"/>
+  <Property Name="itemIconAddress" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="rarityHexColor" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+</Class>

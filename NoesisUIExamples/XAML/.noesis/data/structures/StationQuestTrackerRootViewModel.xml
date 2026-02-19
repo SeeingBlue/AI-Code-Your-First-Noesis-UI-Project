@@ -1,0 +1,5 @@
+<Class Name="StationQuestTrackerRootViewModel">
+  <Property Name="inProgressQuests" Type="Collection" SubType="NoesisStudioInternals.StationQuestTrackerQuestData" CollectionMinItemCount="0" CollectionMaxItemCount="10"/>
+  <Property Name="completedQuests" Type="Collection" SubType="NoesisStudioInternals.StationQuestTrackerQuestData" CollectionMinItemCount="0" CollectionMaxItemCount="10"/>
+  <Property Name="activePreview" Type="Object" SubType="NoesisStudioInternals.StationQuestTrackerQuestData"/>
+</Class>

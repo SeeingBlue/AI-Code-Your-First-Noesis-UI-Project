@@ -1,0 +1,23 @@
+<Page
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  mc:Ignorable="d"
+  d:DesignWidth="1024"
+  d:DesignHeight="1024" xmlns:noesis="clr-namespace:NoesisGUIExtensions" Height="800" Width="800">
+  <Viewbox>
+    <Grid>
+      <Rectangle x:Name="Pop_Up_Background" Fill="#FFA6D8E5" Stroke="#FFEAFFFD" StrokeThickness="10" RadiusX="30" RadiusY="30" Width="507" Height="440"/>
+      <Path x:Name="Title_Bar" Data="M34,4 466,4C482.569,4 496,17.4315 496,34L496,78 4,76 4,34C4,17.4315 17.4315,4 34,4z" Stroke="#FF041B4E" Stretch="Fill" StrokeThickness="8" Fill="#FF172E60" Height="81.99999" Width="508" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-1,0,0"/>
+      <TextBlock x:Name="Title" Text="CUSTOM UI FONTS" TextWrapping="Wrap" FontFamily="Fonts/#Roboto" FontSize="45" Foreground="#FFDBF3F4" Margin="50,11,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      <StackPanel x:Name="Body_Content" Margin="34,117,34,37">
+        <TextBlock x:Name="Anton" TextWrapping="Wrap" FontFamily="Fonts/#Anton" Text="Anton" FontSize="40" Foreground="#FF172E60" Height="62" RenderTransformOrigin="0.5,0.5"/>
+        <TextBlock x:Name="Bangers" TextWrapping="Wrap" FontFamily="Fonts/#Bangers" Text="Bangers" FontSize="40" Foreground="#FF172E60" Height="44" RenderTransformOrigin="0.5,0.5"/>
+        <TextBlock x:Name="Oswald" TextWrapping="Wrap" FontFamily="Fonts/#Oswald" Text="Oswald" FontSize="40" Foreground="#FF172E60" Height="62" RenderTransformOrigin="0.5,0.5"/>
+        <TextBlock x:Name="Roboto" TextWrapping="Wrap" FontFamily="Fonts/#Roboto" Text="Roboto" FontSize="40" Foreground="#FF172E60" Height="51" RenderTransformOrigin="0.5,0.5"/>
+        <TextBlock x:Name="RobotoMono" TextWrapping="Wrap" FontFamily="Fonts/#Roboto Mono" Text="Roboto-Mono" FontSize="40" Foreground="#FF172E60" Height="62" RenderTransformOrigin="0.5,0.5"/>
+      </StackPanel>
+    </Grid>
+  </Viewbox>
+</Page>

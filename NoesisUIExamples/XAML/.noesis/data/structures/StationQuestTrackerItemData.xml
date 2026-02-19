@@ -1,0 +1,8 @@
+<Class Name="StationQuestTrackerItemData">
+  <Property Name="id" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="name" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="iconAddress" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="rarity" Type="Enum" SubType="NoesisStudioInternals.StationQuestTrackerItemRarity"/>
+  <Property Name="rarityHexColor" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="rarityStars" Type="Collection" SubType="Single" CollectionMinItemCount="0" CollectionMaxItemCount="10"/>
+</Class>

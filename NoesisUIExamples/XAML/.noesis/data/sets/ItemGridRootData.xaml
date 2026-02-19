@@ -1,0 +1,29 @@
+<vdctx:ItemGridRoot xmlns:vdctx="clr-namespace:NoesisStudioInternals" currentPageNumber="1" maxPageNumber="3" sortIndex="1" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <vdctx:ItemGridRoot.itemList>
+    <vdctx:ItemGridItemRequirements level="0">
+      <vdctx:ItemGridItemRequirements.rarityStars>
+        <system:Single>0</system:Single>
+        <system:Single>0</system:Single>
+      </vdctx:ItemGridItemRequirements.rarityStars>
+    </vdctx:ItemGridItemRequirements>
+    <vdctx:ItemGridItemRequirements level="0" rarityHexColor="#FFFFB600">
+      <vdctx:ItemGridItemRequirements.rarityStars>
+        <system:Single>0</system:Single>
+        <system:Single>0</system:Single>
+      </vdctx:ItemGridItemRequirements.rarityStars>
+    </vdctx:ItemGridItemRequirements>
+    <vdctx:ItemGridItemRequirements level="0" rarityHexColor="#FF764EBC">
+      <vdctx:ItemGridItemRequirements.rarityStars>
+        <system:Single>0</system:Single>
+        <system:Single>0</system:Single>
+      </vdctx:ItemGridItemRequirements.rarityStars>
+    </vdctx:ItemGridItemRequirements>
+    <vdctx:ItemGridItemRequirements level="0" rarityHexColor="#FF039EA3">
+      <vdctx:ItemGridItemRequirements.rarityStars>
+        <system:Single>0</system:Single>
+        <system:Single>0</system:Single>
+      </vdctx:ItemGridItemRequirements.rarityStars>
+    </vdctx:ItemGridItemRequirements>
+    <vdctx:ItemGridItemRequirements level="0" rarityHexColor="#FF4095B1"/>
+  </vdctx:ItemGridRoot.itemList>
+</vdctx:ItemGridRoot>

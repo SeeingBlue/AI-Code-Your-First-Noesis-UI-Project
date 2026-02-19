@@ -1,0 +1,4 @@
+<Class Name="Station04ViewEvents">
+  <Property Name="acceptEvent" Type="Command"/>
+  <Property Name="cancelEvent" Type="Command"/>
+</Class>

@@ -1,0 +1,44 @@
+<vdctx:StationQuestTrackerRootViewModel xmlns:vdctx="clr-namespace:NoesisStudioInternals" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <vdctx:StationQuestTrackerRootViewModel.activePreview>
+    <vdctx:StationQuestTrackerQuestData name="Example Preview Quest" id="example_preview_quest">
+      <vdctx:StationQuestTrackerQuestData.reward>
+        <vdctx:StationQuestTrackerItemData name="Example Preview Item" rarityHexColor="#FFFFC669" id="example_preview_item" rarity="Uncommon">
+          <vdctx:StationQuestTrackerItemData.rarityStars>
+            <system:Single>0</system:Single>
+            <system:Single>0</system:Single>
+            <system:Single>0</system:Single>
+            <system:Single>0</system:Single>
+          </vdctx:StationQuestTrackerItemData.rarityStars>
+        </vdctx:StationQuestTrackerItemData>
+      </vdctx:StationQuestTrackerQuestData.reward>
+      <vdctx:StationQuestTrackerQuestData.requirements>
+        <vdctx:StationQuestTrackerRequirementData id="example_preview_requirement_1" description="Preview Requirement 1" isCompleted="True"/>
+        <vdctx:StationQuestTrackerRequirementData id="example_preview_requirement_2" description="Preview Requirement 2" isCompleted="False"/>
+      </vdctx:StationQuestTrackerQuestData.requirements>
+    </vdctx:StationQuestTrackerQuestData>
+  </vdctx:StationQuestTrackerRootViewModel.activePreview>
+  <vdctx:StationQuestTrackerRootViewModel.completedQuests>
+    <vdctx:StationQuestTrackerQuestData name="Example Preview Quest" id="example_preview_quest">
+      <vdctx:StationQuestTrackerQuestData.requirements>
+        <vdctx:StationQuestTrackerRequirementData id="example_preview_requirement_1" description="Preview Requirement 1" isCompleted="False"/>
+      </vdctx:StationQuestTrackerQuestData.requirements>
+    </vdctx:StationQuestTrackerQuestData>
+    <vdctx:StationQuestTrackerQuestData name="Example Preview Quest 2" id="example_preview_quest">
+      <vdctx:StationQuestTrackerQuestData.requirements>
+        <vdctx:StationQuestTrackerRequirementData id="example_preview_requirement_1" description="Preview Requirement 1" isCompleted="False"/>
+      </vdctx:StationQuestTrackerQuestData.requirements>
+    </vdctx:StationQuestTrackerQuestData>
+  </vdctx:StationQuestTrackerRootViewModel.completedQuests>
+  <vdctx:StationQuestTrackerRootViewModel.inProgressQuests>
+    <vdctx:StationQuestTrackerQuestData name="Example Preview Quest" id="example_preview_quest">
+      <vdctx:StationQuestTrackerQuestData.requirements>
+        <vdctx:StationQuestTrackerRequirementData id="example_preview_requirement_1" description="Preview Requirement 1" isCompleted="False"/>
+      </vdctx:StationQuestTrackerQuestData.requirements>
+    </vdctx:StationQuestTrackerQuestData>
+    <vdctx:StationQuestTrackerQuestData name="Example Preview Quest 2" id="example_preview_quest">
+      <vdctx:StationQuestTrackerQuestData.requirements>
+        <vdctx:StationQuestTrackerRequirementData id="example_preview_requirement_1" description="Preview Requirement 1" isCompleted="False"/>
+      </vdctx:StationQuestTrackerQuestData.requirements>
+    </vdctx:StationQuestTrackerQuestData>
+  </vdctx:StationQuestTrackerRootViewModel.inProgressQuests>
+</vdctx:StationQuestTrackerRootViewModel>

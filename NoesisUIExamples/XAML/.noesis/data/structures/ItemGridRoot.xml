@@ -1,0 +1,7 @@
+<Class Name="ItemGridRoot">
+  <Property Name="itemList" Type="Collection" SubType="NoesisStudioInternals.ItemGridItemRequirements" CollectionMinItemCount="0" CollectionMaxItemCount="10"/>
+  <Property Name="events" Type="Object" SubType="NoesisStudioInternals.ItemGridEvents"/>
+  <Property Name="currentPageNumber" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="maxPageNumber" Type="String" StringMinWordCount="0" StringMaxWordCount="10"/>
+  <Property Name="sortIndex" Type="Number" NumberMinValue="0" NumberMaxValue="100" NumberDecimalCount="0"/>
+</Class>

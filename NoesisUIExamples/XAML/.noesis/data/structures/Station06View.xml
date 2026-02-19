@@ -1,0 +1,5 @@
+<Class Name="Station06View">
+  <Property Name="toggleRotateCube" Type="Boolean"/>
+  <Property Name="checkboxColorCube" Type="Boolean"/>
+  <Property Name="events" Type="Object" SubType="NoesisStudioInternals.Station06ViewEvents"/>
+</Class>
